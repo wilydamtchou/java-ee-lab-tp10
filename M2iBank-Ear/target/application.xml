@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="https://jakarta.ee/xml/ns/jakartaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/application_10.xsd" version="10">
+  <description>Module Entreprise</description>
+  <display-name>M2iBank-Ear</display-name>
+  <module>
+    <web>
+      <web-uri>com.m2i-M2iBank-Web-1.0.0.war</web-uri>
+      <context-root>/M2iBank-Web</context-root>
+    </web>
+  </module>
+</application>

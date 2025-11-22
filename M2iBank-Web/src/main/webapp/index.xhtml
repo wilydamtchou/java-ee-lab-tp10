@@ -1,0 +1,219 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+          "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core">
+
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	<link rel="stylesheet" type="text/css" href="css/style.css" />
+	<link rel="stylesheet" type="text/css" href="css/cssLayout.css" />
+	<script language="JavaScript" type="text/javascript"
+		src="javascript/javascript.js" />
+	<title><ui:insert name="title">M2iBank 1.0.0</ui:insert></title>
+</h:head>
+
+<h:body>
+	<f:view locale="#{sessionMB.langue}">
+		<div id="header">
+			<ui:insert name="header">
+				<h:form>
+					<h:panelGrid style="margin: auto; width: 100%; text-align: center;">
+						<h:commandLink action="#{sessionMB.index()}"
+							style="font-weight: bold; color: white;" immediate="true">
+							<h:outputText style="font-size: 45pt;" value="M2i Bank" />
+						</h:commandLink>
+					</h:panelGrid>
+					<h:panelGrid style="margin: auto; text-align: center;" columns="5">
+						<h:outputText rendered="#{sessionMB.user.idutilisateur != null}"
+							style="font-weight: bold;"
+							value="#{lang.Hello} #{sessionMB.user.login} ! | " />
+						<h:commandLink rendered="#{sessionMB.user.idutilisateur == null}"
+							action="#{sessionMB.login()}"
+							style="font-weight: bold; color: white;" immediate="true">
+							<h:outputText value="#{lang.Connexion}" />
+						</h:commandLink>
+						<h:commandLink rendered="#{sessionMB.user.idutilisateur != null}"
+							action="#{sessionMB.deconnexion()}"
+							style="font-weight: bold; color: white;" immediate="true">
+							<h:outputText value="#{lang.Deconnexion}" />
+						</h:commandLink>
+						<h:outputText style="font-weight: bold;" value=" | " />
+						<h:commandLink rendered="#{sessionMB.langue.equals('fr')}"
+							action="#{sessionMB.anglais()}" immediate="true"
+							title="#{lang.English}">
+							<!--<h:outputText style="font-weight: bold; color: white;" value=" EN" />-->
+							<h:graphicImage height="20" value="icons/flaganglais.png"
+								alt="#{lang.English}" />
+						</h:commandLink>
+						<h:commandLink rendered="#{sessionMB.langue.equals('en')}"
+							action="#{sessionMB.francais()}" immediate="true"
+							title="#{lang.French}">
+							<!--<h:outputText style="font-weight: bold; color: white;" value=" FR" />-->
+							<h:graphicImage height="20" value="icons/flagfrance.png"
+								alt="#{lang.French}" />
+						</h:commandLink>
+					</h:panelGrid>
+				</h:form>
+			</ui:insert>
+		</div>
+
+		<div id="content">
+			<div id="left">
+				<ui:insert name="left">
+					<h:form>
+						<h:panelGrid>
+							<h:commandLink action="#{sessionMB.index()}" immediate="true"
+								value="#{lang.Dashboard}" />
+							<h:commandLink action="#{utilisateurMB.editUtilisateurProfil()}"
+								immediate="true" value="#{lang.MyProfile}" />
+							<h:commandLink action="#{utilisateurMB.listUtilisateur()}"
+								immediate="true" value="#{lang.UserList}" />
+							<h:commandLink action="#{clientMB.listClient()}" immediate="true"
+								value="#{lang.CustomerList}" />
+							<h:commandLink action="#{comptebancaireMB.listComptebancaire()}"
+								immediate="true" value="#{lang.BankAccountList}" />
+							<h:commandLink
+								action="#{transactionsbancaireMB.listTransactionsbancaire()}"
+								immediate="true" value="#{lang.TransactionList}" />
+							<h:commandLink action="#{userLogMB.userLog()}" immediate="true"
+								value="#{lang.UserLog}" />
+							<hr />
+							<h:commandLink action="#{sessionMB.utilisateurREST()}"
+								immediate="true" value="Web Service REST" />
+						</h:panelGrid>
+					</h:form>
+				</ui:insert>
+			</div>
+
+			<div id="right" class="right">
+				<h:panelGrid style="margin: auto; text-align: center;">
+					<h:messages id="pageMessages" globalOnly="true" showDetail="true"
+						showSummary="true" errorClass="errorMessage"
+						infoClass="infoMessage" warnClass="warnMessage"
+						fatalClass="fatalMessage" />
+				</h:panelGrid>
+
+				<ui:insert name="content">
+					<h:panelGrid rendered="#{sessionMB.user.idutilisateur != null}"
+						style="width: 100%; margin: auto; text-align: center;">
+						<h:panelGrid
+							style="width: 100%; margin: auto; text-align: center;">
+							<h:outputText
+								style="font-size: 17pt; font-weight: bold; color: blue;"
+								value="Tableau de Bord" />
+						</h:panelGrid>
+						<hr />
+						<h:panelGrid
+							style="width: 100%; margin: auto; text-align: center;"
+							columns="3">
+							<h:panelGrid
+								style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 300px; margin: auto; padding: 10px; text-align: center;">
+								<h:graphicImage value="images/user_img.png"
+									alt="Total Utilisateurs" />
+								<h:outputText
+									style="font-size: 30pt; font-weight: bold; color: blue;"
+									value="#{sessionMB.totalUser}">
+									<f:convertNumber type="number" />
+								</h:outputText>
+								<h:outputText style="font-size: 15pt; font-weight: bold;"
+									value="Total Utilisateurs" />
+							</h:panelGrid>
+							<h:panelGrid
+								style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 300px; margin: auto; padding: 10px; text-align: center;">
+								<h:graphicImage value="images/handshake.png" alt="Total Clients" />
+								<h:outputText
+									style="font-size: 30pt; font-weight: bold; color: blue;"
+									value="#{sessionMB.totalClient}">
+									<f:convertNumber type="number" />
+								</h:outputText>
+								<h:outputText style="font-size: 15pt; font-weight: bold;"
+									value="Total Clients" />
+							</h:panelGrid>
+							<h:panelGrid
+								style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 300px; margin: auto; padding: 10px; text-align: center;">
+								<h:graphicImage value="images/money-box.png"
+									alt="Total Comptes Bancaires" />
+								<h:outputText
+									style="font-size: 30pt; font-weight: bold; color: blue;"
+									value="#{sessionMB.totalBankAccount}">
+									<f:convertNumber type="number" />
+								</h:outputText>
+								<h:outputText style="font-size: 15pt; font-weight: bold;"
+									value="Total Comptes Bancaires" />
+							</h:panelGrid>
+							<h:panelGrid
+								style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 300px; margin: auto; padding: 10px; text-align: center;">
+								<h:graphicImage value="images/exchange.png"
+									alt="Total Transactions" />
+								<h:outputText
+									style="font-size: 30pt; font-weight: bold; color: blue;"
+									value="#{sessionMB.totalTransation}">
+									<f:convertNumber type="number" />
+								</h:outputText>
+								<h:outputText style="font-size: 15pt; font-weight: bold;"
+									value="Total Transactions" />
+							</h:panelGrid>
+							<h:panelGrid
+								style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 300px; margin: auto; padding: 10px; text-align: center;">
+								<h:graphicImage value="images/check-book.png"
+									alt="Total Journal" />
+								<h:outputText
+									style="font-size: 30pt; font-weight: bold; color: blue;"
+									value="#{sessionMB.totalJournal}">
+									<f:convertNumber type="number" />
+								</h:outputText>
+								<h:outputText style="font-size: 15pt; font-weight: bold;"
+									value="Total Journal" />
+							</h:panelGrid>
+							<h:panelGrid
+								style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 300px; margin: auto; padding: 10px; text-align: center;">
+								<h:graphicImage value="images/money-bag.png"
+									alt="Soldes de M2iBank" />
+								<h:panelGroup>
+									<h:outputText
+										style="font-size: 30pt; font-weight: bold; color: blue;"
+										value="#{sessionMB.soldeBank}">
+										<f:convertNumber currencyCode="EUR" currencySymbol="€"
+											type="currency" />
+									</h:outputText>
+									<h:outputText
+										style="font-size: 15pt; font-weight: bold; color: blue;"
+										value=" (" />
+									<h:outputText title="Gains M2iBank"
+										style="font-size: 15pt; font-weight: bold; color: blue;"
+										value="#{sessionMB.gainBank}">
+										<f:convertNumber currencyCode="EUR" currencySymbol="€"
+											type="currency" />
+									</h:outputText>
+									<h:outputText
+										style="font-size: 15pt; font-weight: bold; color: blue;"
+										value=")" />
+								</h:panelGroup>
+								<h:outputText style="font-size: 15pt; font-weight: bold;"
+									value="Soldes de M2iBank" />
+							</h:panelGrid>
+						</h:panelGrid>
+					</h:panelGrid>
+				</ui:insert>
+			</div>
+		</div>
+
+
+		<div id="footer">
+			<ui:insert name="footer">
+				<h:panelGrid style="margin: auto; width: 100%; text-align: center;">
+					<h:outputText value="Copyright &copy;2025 M2i #{lang.Copyright}" />
+				</h:panelGrid>
+			</ui:insert>
+		</div>
+	</f:view>
+</h:body>
+
+</html>

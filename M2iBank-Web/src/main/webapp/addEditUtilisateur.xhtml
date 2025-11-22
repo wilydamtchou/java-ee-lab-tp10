@@ -1,0 +1,73 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+	<f:event type="preRenderView" listener="#{sessionMB.accessControl()}" />
+</f:metadata>
+
+<ui:composition template="./index.xhtml">
+	<ui:define name="content">
+		<h:form>
+			<h:panelGrid
+				style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 500px; padding: 10px; margin: auto; margin-top: 10%; text-align: center;">
+				<h:panelGrid style="margin: auto; text-align: center;">
+					<h:outputText
+						style="font-size: 17pt; font-weight: bold; color: blue;"
+						value="#{utilisateurMB.action.equals('add') ? 'Ajouter un Utilisateur' : 'Modifier un Utilisateur'}" />
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: left;" columns="2">
+					<h:outputLabel value="Nom d'utilisateur:" for="login" />
+					<h:panelGrid>
+						<h:inputText disabled="#{utilisateurMB.action.equals('modify')}"
+							id="login" value="#{utilisateurMB.utilisateur.login}"
+							title="Nom d'utilisateur" required="true"
+							requiredMessage="Valeur obligatoire"
+							validatorMessage="Taille invalide (entre 3 et 30 caractères)">
+							<f:validateLength minimum="3" maximum="30" />
+						</h:inputText>
+						<h:message style="color: red;" for="login" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Mot de passe:" for="mdp" />
+					<h:panelGrid>
+						<h:inputText autocomplete="false" type="password" id="mdp"
+							value="#{utilisateurMB.utilisateur.mdp}" title="Mot de passe"
+							required="true" requiredMessage="Valeur obligatoire"
+							validatorMessage="Format invalide (entre 6 et 21 caractères contenant minuscules, majuscules, chiffres et caractères spéciaux)">
+							<f:validateRegex
+								pattern="((?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%!]).{6,21})" />
+						</h:inputText>
+						<h:message style="color: red;" for="mdp" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Rôle:" for="role" />
+					<h:panelGrid>
+						<h:selectOneMenu id="role" value="#{utilisateurMB.selectedRole}"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:selectItem itemLabel="" itemValue="" />
+							<f:selectItems value="#{utilisateurMB.listRole}" var="var"
+								itemLabel="#{var.nom}" itemValue="#{var.idroles}" />
+						</h:selectOneMenu>
+						<h:message style="color: red;" for="role" />
+					</h:panelGrid>
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: center;" columns="2">
+					<h:commandButton value="Enregistrer"
+						action="#{utilisateurMB.save()}"
+						onclick="return confirm('Voulez-vous vraiment enregistrer ?');" />
+					<h:commandButton value="Annuler"
+						action="#{utilisateurMB.listUtilisateur()}" immediate="true" />
+				</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+	<f:event type="preRenderView" listener="#{sessionMB.accessControl()}" />
+</f:metadata>
+
+<ui:composition template="./index.xhtml">
+	<ui:define name="content">
+		<h:form>
+			<h:panelGrid
+				style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 500px; padding: 10px; margin: auto; margin-top: 5%; text-align: center;">
+				<h:panelGrid style="margin: auto; text-align: center;">
+					<h:outputText
+						style="font-size: 17pt; font-weight: bold; color: blue;"
+						value="#{comptebancaireMB.action.equals('add') ? 'Ajouter un Compte bancaire' : 'Modifier un Compte bancaire'}" />
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: left;" columns="2">
+					<h:outputLabel value="Titulaire:" for="titulaire" />
+					<h:panelGrid>
+						<h:selectOneMenu
+							disabled="#{comptebancaireMB.action.equals('modify')}"
+							id="titulaire" value="#{comptebancaireMB.selectedClient}"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:selectItem itemLabel="" itemValue="" />
+							<f:selectItems value="#{comptebancaireMB.listClient}" var="var"
+								itemLabel="#{var.nomPrenom}" itemValue="#{var.idclient}" />
+						</h:selectOneMenu>
+						<h:message style="color: red;" for="titulaire" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Type compte:" for="typecompte" />
+					<h:panelGrid>
+						<h:selectOneMenu
+							disabled="#{comptebancaireMB.action.equals('modify')}"
+							id="typecompte"
+							value="#{comptebancaireMB.selectedTypecomptebancaire}"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:selectItem itemLabel="" itemValue="" />
+							<f:selectItems value="#{comptebancaireMB.listTypecomptebancaire}"
+								var="var" itemLabel="#{var.nom} (Taux : #{var.tauxinteret}%)"
+								itemValue="#{var.idtypecomptebancaire}" />
+						</h:selectOneMenu>
+						<h:message style="color: red;" for="typecompte" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Numéro Compte:" for="numero" />
+					<h:panelGrid>
+						<h:panelGrid columns="2">
+							<h:inputText
+								disabled="#{comptebancaireMB.action.equals('modify')}"
+								id="numero" value="#{comptebancaireMB.comptebancaire.numero}"
+								title="Numéro Compte" required="true"
+								requiredMessage="Valeur obligatoire"
+								validatorMessage="Format invalide (12 chiffres)">
+								<f:validateRegex pattern="^[0-9]{12,12}$" />
+							</h:inputText>
+							<h:commandButton
+								disabled="#{comptebancaireMB.action.equals('modify')}"
+								type="button" value="Générer" update="numero">
+								<f:ajax event="click" immediate="true" render="numero"
+									listener="#{comptebancaireMB.genererNumeroCompte}" />
+							</h:commandButton>
+						</h:panelGrid>
+						<h:message style="color: red;" for="numero" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Solde:" for="solde" />
+					<h:panelGrid>
+						<h:inputText disabled="#{sessionMB.user.role.idroles != 1}" id="solde"
+							value="#{comptebancaireMB.comptebancaire.solde}" title="Solde"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:convertNumber currencyCode="EUR" currencySymbol="€"
+								type="currency" />
+						</h:inputText>
+						<h:message style="color: red;" for="solde" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Statut Compte:" for="statut" />
+					<h:panelGrid>
+						<h:selectOneMenu id="statut"
+							value="#{comptebancaireMB.selectedStatutcomptebancaire}"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:selectItem itemLabel="" itemValue="" />
+							<f:selectItems
+								value="#{comptebancaireMB.listStatutcomptebancaire}" var="var"
+								itemLabel="#{var.nom}" itemValue="#{var.idstatutcomptebancaire}" />
+						</h:selectOneMenu>
+						<h:message style="color: red;" for="statut" />
+					</h:panelGrid>
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: center;" columns="2">
+					<h:commandButton value="Enregistrer"
+						action="#{comptebancaireMB.save()}"
+						onclick="return confirm('Voulez-vous vraiment enregistrer ?');" />
+					<h:commandButton value="Annuler"
+						action="#{comptebancaireMB.listComptebancaire()}" immediate="true" />
+				</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

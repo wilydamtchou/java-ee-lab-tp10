@@ -1,0 +1,151 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+	<f:event type="preRenderView" listener="#{sessionMB.accessControl()}" />
+</f:metadata>
+
+<ui:composition template="./index.xhtml">
+	<ui:define name="content">
+		<h:form>
+			<h:panelGrid
+				style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 500px; padding: 10px; margin: auto; margin-top: 3%; text-align: center;">
+				<h:panelGrid style="margin: auto; text-align: center;">
+					<h:outputText
+						style="font-size: 17pt; font-weight: bold; color: blue;"
+						value="#{transactionsbancaireMB.action.equals('add') ? 'Ajouter une Transaction' : 'Consulter une Transaction'}" />
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid id="fields" style="margin: auto; text-align: center;">
+					<h:panelGrid style="margin: auto; text-align: left;" columns="2">
+						<h:outputLabel value="Code:" for="code" />
+						<h:panelGrid>
+							<h:inputText disabled="true" id="code"
+								value="#{transactionsbancaireMB.transactionsbancaire.code}"
+								title="Code" />
+							<h:message style="color: red;" for="code" />
+						</h:panelGrid>
+
+						<h:outputLabel value="Type:" for="typetransaction" />
+						<h:panelGrid>
+							<h:selectOneMenu
+								disabled="#{transactionsbancaireMB.action.equals('modify')}"
+								id="typetransaction"
+								value="#{transactionsbancaireMB.selectedTypetransactionsbancaire}"
+								required="true" requiredMessage="Valeur obligatoire">
+								<f:selectItem itemLabel="" itemValue="" />
+								<f:selectItems
+									value="#{transactionsbancaireMB.listTypetransactionsbancaire}"
+									var="var"
+									itemLabel="#{var.nom} (Taux charges : #{var.tauxcharge}%)"
+									itemValue="#{var.idtypetransactionsbancaire}" />
+								<f:ajax event="change" execute="@this" render="fields"
+									listener="#{transactionsbancaireMB.selectTypetransaction}" />
+							</h:selectOneMenu>
+							<h:message style="color: red;" for="typetransaction" />
+						</h:panelGrid>
+
+						<h:outputLabel value="Compte:" for="compte" />
+						<h:panelGrid>
+							<h:selectOneMenu id="compte"
+								disabled="#{transactionsbancaireMB.action.equals('modify')}"
+								value="#{transactionsbancaireMB.selectedComptebancaire1}"
+								required="true" requiredMessage="Valeur obligatoire">
+								<f:selectItem itemLabel="" itemValue="" />
+								<f:selectItems
+									value="#{transactionsbancaireMB.listComptebancaire1}" var="var"
+									itemLabel="#{var.numero} (#{var.client.nomPrenom} - #{var.typecomptebancaire.nom} - #{var.solde}€)"
+									itemValue="#{var.idcomptebancaire}" />
+								<f:ajax event="change" execute="@this" render="fields"
+									listener="#{transactionsbancaireMB.selectCompte}" />
+							</h:selectOneMenu>
+							<h:message style="color: red;" for="compte" />
+						</h:panelGrid>
+
+						<h:outputLabel
+							rendered="#{transactionsbancaireMB.transactionsbancaire.typetransactionsbancaire.nom.equalsIgnoreCase('Virement')}"
+							value="Bénéficiaire:" for="beneficiaire" />
+						<h:panelGrid
+							rendered="#{transactionsbancaireMB.transactionsbancaire.typetransactionsbancaire.nom.equalsIgnoreCase('Virement')}">
+							<h:selectOneMenu
+								disabled="#{!transactionsbancaireMB.transactionsbancaire.typetransactionsbancaire.nom.equalsIgnoreCase('Virement') or transactionsbancaireMB.action.equals('modify')}"
+								id="beneficiaire"
+								value="#{transactionsbancaireMB.selectedComptebancaire2}"
+								required="true" requiredMessage="Valeur obligatoire">
+								<f:selectItem itemLabel="" itemValue="" />
+								<f:selectItems
+									value="#{transactionsbancaireMB.listComptebancaire2}" var="var"
+									itemLabel="#{var.numero} (#{var.client.nomPrenom} - #{var.typecomptebancaire.nom} - #{var.solde}€)"
+									itemValue="#{var.idcomptebancaire}" />
+								<f:ajax event="change" execute="@this" />
+							</h:selectOneMenu>
+							<h:message style="color: red;" for="beneficiaire" />
+						</h:panelGrid>
+
+						<h:outputLabel value="Montant:" for="montant" />
+						<h:panelGrid>
+						<h:inputText disabled="#{sessionMB.user.role.idroles != 1}" id="solde"
+							value="#{comptebancaireMB.comptebancaire.solde}" title="Solde"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:convertNumber currencyCode="EUR" currencySymbol="€"
+								type="currency" />
+						</h:inputText>
+						
+						
+							<h:inputText type="number" id="montant" style="font-size: 15pt;"
+								disabled="#{transactionsbancaireMB.action.equals('modify')}"
+								value="#{transactionsbancaireMB.transactionsbancaire.montant}"
+								title="Montant" required="true"
+								requiredMessage="Valeur obligatoire">
+								<f:convertNumber currencyCode="EUR" currencySymbol="€"
+								type="currency" />
+								<f:ajax event="change" execute="@this" render="fields"
+									listener="#{transactionsbancaireMB.evalueMontantTotalTransaction}" />
+							</h:inputText>
+							<h:message style="color: red;" for="montant" />
+						</h:panelGrid>
+
+						<h:outputLabel value="Charges:" for="charges" />
+						<h:panelGrid>
+							<h:inputText disabled="true" id="charges"
+								value="#{transactionsbancaireMB.transactionsbancaire.charge}"
+								title="Charges">
+								<f:convertNumber currencyCode="EUR" currencySymbol="€"
+									type="currency" />
+							</h:inputText>
+							<h:message style="color: red;" for="charges" />
+						</h:panelGrid>
+					</h:panelGrid>
+
+					<h:panelGrid columns="2" style="margin: auto;">
+						<h:outputText
+							style="font-size: 25pt; font-weight: bold; color: blue;"
+							value="Total : " />
+						<h:outputText
+							style="font-size: 25pt; font-weight: bold; color: blue;"
+							value="#{(transactionsbancaireMB.transactionsbancaire.montant + transactionsbancaireMB.transactionsbancaire.charge)}">
+							<f:convertNumber currencyCode="EUR" currencySymbol="€"
+								type="currency" />
+						</h:outputText>
+					</h:panelGrid>
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: center;" columns="2">
+					<h:commandButton value="Enregistrer"
+						action="#{transactionsbancaireMB.save()}"
+						onclick="return confirm('Voulez-vous vraiment enregistrer ?');" />
+					<h:commandButton value="Annuler"
+						action="#{transactionsbancaireMB.listTransactionsbancaire()}"
+						immediate="true" />
+				</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

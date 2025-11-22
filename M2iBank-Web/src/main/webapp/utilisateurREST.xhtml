@@ -1,0 +1,42 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<ui:composition template="./index.xhtml">
+	<ui:define name="content">
+		<h:form id="restForm">
+			<h:panelGrid
+				style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				padding: 10px; margin: auto; text-align: center;">
+				<h:panelGrid style="margin: auto; text-align: center;">
+					<h:outputText
+						style="font-size: 17pt; font-weight: bold; color: blue;"
+						value="Web Service REST (Utilisateur)" />
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid columns="6" style="margin: auto; text-align: center;">
+					<h:commandButton value="Total Utilisateurs"
+						onclick="return fetchBankUsersCount();" />
+					<h:commandButton value="Tous les Utilisateurs"
+						onclick="return fetchBankUsers();" />
+					<h:commandButton value="Utilisateur par Id"
+						onclick="return fetchBankUserWithId();" />
+					<h:commandButton value="Ajouter un Utilisateur"
+						onclick="return addBankUser();" />
+					<h:commandButton value="Modifier un Utilisateur"
+						onclick="return editBankUser();" />
+					<h:commandButton value="Supprimer Utilisateur par Id"
+						onclick="return deleteBankUserWithId();" />
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid id="apiResult"
+					style="margin: auto; text-align: center; color: purple; font-style: italic;">Résultat...</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

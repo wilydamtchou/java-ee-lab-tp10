@@ -1,0 +1,124 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+<f:metadata>
+	<f:event type="preRenderView" listener="#{sessionMB.accessControl()}" />
+</f:metadata>
+
+<ui:composition template="./index.xhtml">
+	<ui:define name="content">
+		<h:form enctype="multipart/form-data">
+			<h:panelGrid
+				style="border-style: solid; border-radius: 10px 10px 10px 10px; border-width: 1px; border-color: whitesmoke; 
+				width: 500px; padding: 10px; margin: auto; text-align: center;">
+				<h:panelGrid style="margin: auto; text-align: center;">
+					<h:outputText
+						style="font-size: 17pt; font-weight: bold; color: blue;"
+						value="#{clientMB.action.equals('add') ? 'Ajouter un Client' : 'Modifier un Client'}" />
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: left;" columns="2">
+					<h:outputLabel value="Type Client:" for="typeclient" />
+					<h:panelGrid>
+						<h:selectOneMenu id="typeclient"
+							value="#{clientMB.selectedTypeclient}" required="true"
+							requiredMessage="Valeur obligatoire">
+							<f:selectItem itemLabel="" itemValue="" />
+							<f:selectItems value="#{clientMB.listTypeclient}" var="var"
+								itemLabel="#{var.nom} (Max Découvert : #{var.maxdecouvert}€)"
+								itemValue="#{var.idtypeclient}" />
+						</h:selectOneMenu>
+						<h:message style="color: red;" for="typeclient" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Prénom:" for="prenom" />
+					<h:panelGrid>
+						<h:inputText id="prenom" value="#{clientMB.client.prenom}"
+							title="Prénom" />
+						<h:message style="color: red;" for="prenom" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Nom:" for="nom" />
+					<h:panelGrid>
+						<h:inputText id="nom" value="#{clientMB.client.nom}" title="Nom"
+							required="true" requiredMessage="Valeur obligatoire"
+							validatorMessage="Format invalide (entre 3 et 30 caractères)">
+							<f:validateLength minimum="3" maximum="30" />
+						</h:inputText>
+						<h:message style="color: red;" for="nom" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Genre:" for="genre" />
+					<h:panelGrid>
+						<h:selectOneMenu id="genre" value="#{clientMB.client.sexe}"
+							required="true" requiredMessage="Valeur obligatoire">
+							<f:selectItem itemLabel="" itemValue="" />
+							<f:selectItem itemLabel="Féminin" itemValue="Féminin" />
+							<f:selectItem itemLabel="Masculin" itemValue="Masculin" />
+						</h:selectOneMenu>
+						<h:message style="color: red;" for="genre" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Date de Naissance:" for="datenais" />
+					<h:panelGrid>
+						<h:inputText id="datenais" type="date"
+							value="#{clientMB.client.datenaissance}"
+							title="Date de Naissance" required="true"
+							requiredMessage="Valeur obligatoire">
+							<f:convertDateTime pattern="yyyy-MM-dd" type="date" />
+						</h:inputText>
+						<h:message style="color: red;" for="datenais" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Contact:" for="contact" />
+					<h:panelGrid>
+						<h:inputText id="contact" value="#{clientMB.client.contact}"
+							title="Contact" required="true"
+							requiredMessage="Valeur obligatoire"
+							validatorMessage="Format invalide (entre 9 et 15 chiffres">
+							<f:validateRegex pattern="^[0-9]{9,15}$" />
+						</h:inputText>
+						<h:message style="color: red;" for="contact" />
+					</h:panelGrid>
+
+					<h:outputLabel value="E-mail:" for="email" />
+					<h:panelGrid>
+						<h:inputText id="email" value="#{clientMB.client.email}"
+							title="E-mail" validatorMessage="Format invalide">
+							<f:validateRegex
+								pattern="^([_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,}))?$" />
+						</h:inputText>
+						<h:message style="color: red;" for="email" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Adresse:" for="adresse" />
+					<h:panelGrid>
+						<h:inputText id="adresse" value="#{clientMB.client.adresse}"
+							title="Adresse" />
+						<h:message style="color: red;" for="adresse" />
+					</h:panelGrid>
+
+					<h:outputLabel value="Photo:" for="photo" />
+					<h:panelGrid>
+						<h:inputFile id="photo" accept=".jpg,.png"
+							value="#{clientMB.uploadedFile}" />
+						<h:message style="color: red;" for="photo" />
+					</h:panelGrid>
+				</h:panelGrid>
+				<hr />
+				<h:panelGrid style="margin: auto; text-align: center;" columns="2">
+					<h:commandButton value="Enregistrer" action="#{clientMB.save()}"
+						onclick="return confirm('Voulez-vous vraiment enregistrer ?');" />
+					<h:commandButton value="Annuler" action="#{clientMB.listClient()}"
+						immediate="true" />
+				</h:panelGrid>
+			</h:panelGrid>
+		</h:form>
+	</ui:define>
+</ui:composition>
+</html>

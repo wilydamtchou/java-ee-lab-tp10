@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+	xmlns="https://jakarta.ee/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+	<persistence-unit name="M2iBank-PU"
+		transaction-type="JTA">
+		<provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+		<jta-data-source>java:/M2iBankDS</jta-data-source>
+		<properties>
+			<property name="eclipselink.jpa.uppercase-column-names"
+				value="false" />
+			<property name="eclipselink.query-results-cache"
+				value="false" />
+			<property name="eclipselink.refresh" value="true" />
+			<property name="eclipselink.cache.shared.default"
+				value="false" />
+			<property name="eclipselink.deploy-on-startup" value="true" />
+		</properties>
+	</persistence-unit>
+</persistence>

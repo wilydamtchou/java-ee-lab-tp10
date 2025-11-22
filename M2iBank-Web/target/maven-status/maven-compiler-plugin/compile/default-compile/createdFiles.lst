@@ -1,0 +1,9 @@
+webservices\ApplicationConfig.class
+controllers\TransactionsbancaireMB.class
+webservices\UtilisateurREST.class
+controllers\SessionMB.class
+controllers\UtilisateurMB.class
+controllers\ClientMB.class
+controllers\UserLogMB.class
+controllers\ComptebancaireMB.class
+utils\Routine.class
